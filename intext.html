@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldStar Modular Kitchen | Premium Furniture Showroom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A028',
+                            600: '#B8941F',
+                        },
+                        charcoal: {
+                            800: '#1a1a1a',
+                            900: '#0f0f0f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-out;
+        }
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.6s ease-out;
+        }
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Parallax */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Card Hover Effects */
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        .product-img {
+            transition: transform 0.6s ease;
+        }
+
+        /* Category Card Hover */
+        .category-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .category-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .category-card:hover::after {
+            opacity: 0.9;
+        }
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+        .category-card img {
+            transition: transform 0.6s ease;
+        }
+
+        /* Navigation */
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .nav-scrolled .nav-link {
+            color: #1a1a1a;
+        }
+        .nav-scrolled .logo-text {
+            color: #1a1a1a;
+        }
+
+        /* Floating Button Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-btn {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Stagger Children */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .stagger-children.visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stagger-children.visible > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-children.visible > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-children.visible > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-children.visible > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-children.visible > *:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-children.visible > *:nth-child(6) { transition-delay: 0.6s; }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Input Focus */
+        .input-focus:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Star Rating */
+        .star-filled {
+            color: #D4AF37;
+        }
+
+        /* Loader */
+        .loader {
+            border-top-color: #D4AF37;
+            -webkit-animation: spinner 1.5s linear infinite;
+            animation: spinner 1.5s linear infinite;
+        }
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-couch text-gold-400 text-2xl"></i>
+                    <span class="logo-text text-2xl font-serif font-bold text-white tracking-wide">GoldStar</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-white hover:text-gold-400 transition-colors text-sm font-medium tracking-wider uppercase">Home</a>
+                    <a href="#about" class="nav-link text-white hover:text-gold-400 transition-colors text-sm font-medium tracking-wider uppercase">About</a>
+                    <a href="#categories" class="nav-link text-white hover:text-gold-400 transition-colors text-sm font-medium tracking-wider uppercase">Categories</a>
+                    <a href="#products" class="nav-link text-white hover:text-gold-400 transition-colors text-sm font-medium tracking-wider uppercase">Products</a>
+                    <a href="#reviews" class="nav-link text-white hover:text-gold-400 transition-colors text-sm font-medium tracking-wider uppercase">Reviews</a>
+                    <a href="#contact" class="nav-link text-white hover:text-gold-400 transition-colors text-sm font-medium tracking-wider uppercase">Contact</a>
+                    <a href="tel:09837433704" class="bg-gold-400 hover:bg-gold-500 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-phone mr-2"></i>Call Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:text-gold-400 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 p-8">
+            <button id="close-menu" class="absolute top-6 right-6 text-gray-800 hover:text-gold-400">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <div class="mt-12 flex flex-col space-y-6">
+                <a href="#home" class="text-gray-800 hover:text-gold-400 text-lg font-medium">Home</a>
+                <a href="#about" class="text-gray-800 hover:text-gold-400 text-lg font-medium">About Us</a>
+                <a href="#categories" class="text-gray-800 hover:text-gold-400 text-lg font-medium">Categories</a>
+                <a href="#products" class="text-gray-800 hover:text-gold-400 text-lg font-medium">Products</a>
+                <a href="#reviews" class="text-gray-800 hover:text-gold-400 text-lg font-medium">Reviews</a>
+                <a href="#contact" class="text-gray-800 hover:text-gold-400 text-lg font-medium">Contact</a>
+                <a href="tel:09837433704" class="bg-gold-400 text-white px-6 py-3 rounded-full text-center font-medium mt-4">
+                    <i class="fas fa-phone mr-2"></i>Call Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <div class="inline-block mb-4 px-4 py-1.5 rounded-full glass text-gold-400 text-sm font-medium tracking-widest uppercase">
+                    Premium Furniture Showroom
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 leading-tight">
+                    Quality Furniture<br>
+                    <span class="text-gold-400 italic">for Every Home</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                    Discover exquisite craftsmanship and timeless designs at GoldStar Modular Kitchen. 
+                    Transform your living spaces with our curated collection of premium furniture.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="tel:09837433704" class="group bg-gold-400 hover:bg-gold-500 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:scale-105 shadow-xl flex items-center">
+                        <i class="fas fa-phone-alt mr-3 group-hover:rotate-12 transition-transform"></i>
+                        Call Now
+                    </a>
+                    <a href="https://wa.me/919837433704" target="_blank" class="group bg-white hover:bg-gray-100 text-gray-900 px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:scale-105 shadow-xl flex items-center">
+                        <i class="fab fa-whatsapp mr-3 text-green-600 text-xl group-hover:scale-110 transition-transform"></i>
+                        WhatsApp Us
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto glass-dark rounded-2xl p-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-gold-400">15+</div>
+                        <div class="text-sm text-gray-300 mt-1">Years Experience</div>
+                    </div>
+                    <div class="text-center border-x border-gray-600">
+                        <div class="text-3xl font-bold text-gold-400">2000+</div>
+                        <div class="text-sm text-gray-300 mt-1">Happy Customers</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-gold-400">4.8</div>
+                        <div class="text-sm text-gray-300 mt-1">Star Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/70 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="slide-in-left relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Luxury Furniture Showroom" 
+                             class="w-full h-[500px] object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8">
+                            <p class="text-white font-serif text-xl italic">"Crafting dreams into reality since 2008"</p>
+                        </div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 bg-gold-400 text-white p-6 rounded-2xl shadow-xl hidden md:block">
+                        <div class="text-4xl font-bold">15+</div>
+                        <div class="text-sm font-medium">Years of<br>Excellence</div>
+                    </div>
+                </div>
+                
+                <div class="slide-in-right">
+                    <div class="inline-block px-3 py-1 bg-gold-400/10 text-gold-600 rounded-full text-sm font-medium mb-4">
+                        About Our Store
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6 leading-tight">
+                        Crafting Beautiful<br>Living Spaces
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        Welcome to <strong>GoldStar Modular Kitchen</strong>, your premier destination for high-quality furniture in Haldwani, Uttarakhand. 
+                        Located at Azad Nagar, Amrawati Colony, we have been serving our community with dedication and passion for over 15 years.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        We specialize in modular kitchens, custom wardrobes, luxury sofas, and complete home furnishing solutions. 
+                        Our commitment to quality craftsmanship, affordable pricing, and customer satisfaction has made us the most trusted furniture store in the region.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-medal text-gold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Premium Quality</h4>
+                                <p class="text-sm text-gray-500 mt-1">Handpicked materials</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-hand-holding-usd text-gold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Best Prices</h4>
+                                <p class="text-sm text-gray-500 mt-1">Competitive rates</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-truck text-gold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Free Delivery</h4>
+                                <p class="text-sm text-gray-500 mt-1">Local area coverage</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-tools text-gold-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Custom Design</h4>
+                                <p class="text-sm text-gray-500 mt-1">Tailored solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <div class="inline-block px-3 py-1 bg-gold-400/10 text-gold-600 rounded-full text-sm font-medium mb-4">
+                    Our Collection
+                </div>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
+                    Product Categories
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Explore our wide range of premium furniture categories designed to elevate every corner of your home.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+                <!-- Sofas -->
+                <div class="category-card group rounded-2xl overflow-hidden h-80 relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Luxury Sofas" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="text-2xl font-serif font-bold text-white mb-2">Luxury Sofas</h3>
+                        <p class="text-gray-200 text-sm mb-3 opacity-0 group-hover:opacity-100 transition-opacity">Comfort meets elegance</p>
+                        <span class="inline-flex items-center text-gold-400 text-sm font-medium">
+                            View Collection <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Beds -->
+                <div class="category-card group rounded-2xl overflow-hidden h-80 relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Designer Beds" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="text-2xl font-serif font-bold text-white mb-2">Designer Beds</h3>
+                        <p class="text-gray-200 text-sm mb-3 opacity-0 group-hover:opacity-100 transition-opacity">Sleep in luxury</p>
+                        <span class="inline-flex items-center text-gold-400 text-sm font-medium">
+                            View Collection <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Dining Tables -->
+                <div class="category-card group rounded-2xl overflow-hidden h-80 relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Dining Tables" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="text-2xl font-serif font-bold text-white mb-2">Dining Tables</h3>
+                        <p class="text-gray-200 text-sm mb-3 opacity-0 group-hover:opacity-100 transition-opacity">Gather in style</p>
+                        <span class="inline-flex items-center text-gold-400 text-sm font-medium">
+                            View Collection <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Wardrobes -->
+                <div class="category-card group rounded-2xl overflow-hidden h-80 relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52684120d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Wardrobes" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="text-2xl font-serif font-bold text-white mb-2">Wardrobes</h3>
+                        <p class="text-gray-200 text-sm mb-3 opacity-0 group-hover:opacity-100 transition-opacity">Smart storage solutions</p>
+                        <span class="inline-flex items-center text-gold-400 text-sm font-medium">
+                            View Collection <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Office Furniture -->
+                <div class="category-card group rounded-2xl overflow-hidden h-80 relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Office Furniture" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="text-2xl font-serif font-bold text-white mb-2">Office Furniture</h3>
+                        <p class="text-gray-200 text-sm mb-3 opacity-0 group-hover:opacity-100 transition-opacity">Work in comfort</p>
+                        <span class="inline-flex items-center text-gold-400 text-sm font-medium">
+                            View Collection <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Home Decor -->
+                <div class="category-card group rounded-2xl overflow-hidden h-80 relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Home Decor" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="text-2xl font-serif font-bold text-white mb-2">Home Decor</h3>
+                        <p class="text-gray-200 text-sm mb-3 opacity-0 group-hover:opacity-100 transition-opacity">Finishing touches</p>
+                        <span class="inline-flex items-center text-gold-400 text-sm font-medium">
+                            View Collection <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <div class="inline-block px-3 py-1 bg-gold-400/10 text-gold-600 rounded-full text-sm font-medium mb-4">
+                    Best Sellers
+                </div>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
+                    Featured Products
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Handpicked premium furniture pieces that combine style, comfort, and durability.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Royal Chesterfield Sofa" 
+                             class="product-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-gold-400 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            BESTSELLER
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-lg text-gray-900 mb-2">Royal Chesterfield Sofa</h3>
+                        <p class="text-gray-500 text-sm mb-4">Premium leather finish with tufted design</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 font-bold text-xl">₹45,999</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">₹52,999</span>
+                            </div>
+                            <button onclick="contactForProduct('Royal Chesterfield Sofa')" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gold-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="King Size Upholstered Bed" 
+                             class="product-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            NEW ARRIVAL
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-lg text-gray-900 mb-2">King Size Upholstered Bed</h3>
+                        <p class="text-gray-500 text-sm mb-4">Velvet finish with storage drawers</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 font-bold text-xl">₹38,499</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">₹44,999</span>
+                            </div>
+                            <button onclick="contactForProduct('King Size Upholstered Bed')" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gold-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Marble Top Dining Set" 
+                             class="product-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-lg text-gray-900 mb-2">Marble Top Dining Set</h3>
+                        <p class="text-gray-500 text-sm mb-4">6-seater with solid wood base</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 font-bold text-xl">₹62,999</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">₹75,999</span>
+                            </div>
+                            <button onclick="contactForProduct('Marble Top Dining Set')" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gold-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1595428774223-ef52684120d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Modular Wardrobe" 
+                             class="product-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            15% OFF
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-lg text-gray-900 mb-2">4-Door Modular Wardrobe</h3>
+                        <p class="text-gray-500 text-sm mb-4">Mirror & sliding door options</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 font-bold text-xl">₹28,999</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">₹34,999</span>
+                            </div>
+                            <button onclick="contactForProduct('4-Door Modular Wardrobe')" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gold-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Executive Office Desk" 
+                             class="product-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-lg text-gray-900 mb-2">Executive Office Desk</h3>
+                        <p class="text-gray-500 text-sm mb-4">Ergonomic design with cable management</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 font-bold text-xl">₹24,499</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">₹29,999</span>
+                            </div>
+                            <button onclick="contactForProduct('Executive Office Desk')" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gold-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Decorative Mirror" 
+                             class="product-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-lg text-gray-900 mb-2">Decorative Wall Mirror</h3>
+                        <p class="text-gray-500 text-sm mb-4">Antique gold frame, 48-inch diameter</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 font-bold text-xl">₹8,999</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">₹11,499</span>
+                            </div>
+                            <button onclick="contactForProduct('Decorative Wall Mirror')" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gold-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Lounge Chair" 
+                             class="product-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-gold-400 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            TRENDING
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-lg text-gray-900 mb-2">Accent Lounge Chair</h3>
+                        <p class="text-gray-500 text-sm mb-4">Mid-century modern design</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 font-bold text-xl">₹15,999</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">₹19,499</span>
+                            </div>
+                            <button onclick="contactForProduct('Accent Lounge Chair')" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gold-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551298370-9d3d53f6a6a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Modular Kitchen" 
+                             class="product-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-lg text-gray-900 mb-2">L-Shape Modular Kitchen</h3>
+                        <p class="text-gray-500 text-sm mb-4">Custom design with soft-close hinges</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 font-bold text-xl">₹1,25,000</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">₹1,50,000</span>
+                            </div>
+                            <button onclick="contactForProduct('L-Shape Modular Kitchen')" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gold-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="https://wa.me/919837433704" target="_blank" class="inline-flex items-center bg-gold-400 hover:bg-gold-500 text-white px-8 py-3 rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    Get Full Catalog on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                 class="w-full h-full object-cover" alt="Background">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <div class="inline-block px-3 py-1 bg-gold-400/20 text-gold-400 rounded-full text-sm font-medium mb-4">
+                    Why GoldStar
+                </div>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">
+                    Why Choose Us
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    We go above and beyond to ensure every customer gets the perfect furniture for their home.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children">
+                <div class="glass-dark p-8 rounded-2xl text-center hover:bg-white/10 transition-colors">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gold-400/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-tags text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Affordable Pricing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Premium quality furniture at competitive prices with seasonal discounts.</p>
+                </div>
+
+                <div class="glass-dark p-8 rounded-2xl text-center hover:bg-white/10 transition-colors">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gold-400/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-gem text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Quality Products</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Handcrafted using the finest materials with strict quality control.</p>
+                </div>
+
+                <div class="glass-dark p-8 rounded-2xl text-center hover:bg-white/10 transition-colors">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gold-400/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-layer-group text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Wide Collection</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">From modern to classic, we have styles to match every taste.</p>
+                </div>
+
+                <div class="glass-dark p-8 rounded-2xl text-center hover:bg-white/10 transition-colors">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gold-400/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-heart text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Customer Satisfaction</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">4.8 star rating from 122+ happy customers who trust us.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 md:py-32 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <div class="inline-block px-3 py-1 bg-gold-400/10 text-gold-600 rounded-full text-sm font-medium mb-4">
+                    Testimonials
+                </div>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
+                    Customer Reviews
+                </h2>
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="flex text-gold-400 text-xl">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="text-gray-600 font-medium">4.8 out of 5</span>
+                </div>
+                <p class="text-gray-500 text-sm">Based on 122 verified reviews</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="flex text-gold-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"Absolutely loved the modular kitchen they designed for us! The quality is outstanding and the installation was seamless. Highly recommend GoldStar to everyone in Haldwani."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold text-lg">RS</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Rahul Sharma</h4>
+                            <p class="text-sm text-gray-500">Haldwani, Uttarakhand</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="flex text-gold-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"Best furniture store in the area! We bought a sofa set and dining table. The pricing is very reasonable compared to other stores. The staff is very helpful and professional."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold text-lg">PK</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Priya Kaur</h4>
+                            <p class="text-sm text-gray-500">Nainital</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="flex text-gold-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"Got my office furniture done from GoldStar. The custom designs and finish are amazing. They delivered on time and the after-sales service is excellent. Great experience!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold text-lg">AM</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Amit Mishra</h4>
+                            <p class="text-sm text-gray-500">Rudrapur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="flex text-gold-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"The wardrobe they built for my bedroom fits perfectly! The sliding mechanism is smooth and the wood quality is top-notch. Will definitely come back for more furniture."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold text-lg">SJ</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Sunita Joshi</h4>
+                            <p class="text-sm text-gray-500">Haldwani</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="flex text-gold-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"Excellent collection of home decor items. I bought wall mirrors and center tables. The designs are unique and prices are very competitive. Loved the shopping experience!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold text-lg">VP</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Vikram Patel</h4>
+                            <p class="text-sm text-gray-500">Kathgodam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="flex text-gold-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">"We renovated our entire home with furniture from GoldStar. From beds to dining sets, everything is beautiful. The team helped us choose the right pieces for our space."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold text-lg">NG</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Neha Gupta</h4>
+                            <p class="text-sm text-gray-500">Almora</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Map -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="slide-in-left">
+                    <div class="inline-block px-3 py-1 bg-gold-400/10 text-gold-600 rounded-full text-sm font-medium mb-4">
+                        Visit Our Store
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
+                        Find Us Here
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Visit our showroom at Azad Nagar, Amrawati Colony in Haldwani to explore our complete collection. 
+                        Experience the quality and comfort firsthand.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-gold-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-lg">Address</h4>
+                                <p class="text-gray-600">Azad Nagar, Amrawati Colony<br>Haldwani, Uttarakhand 263139</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-gold-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-lg">Opening Hours</h4>
+                                <p class="text-gray-600">Mon - Sat: 10:00 AM - 8:00 PM<br>Sunday: 11:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone-alt text-gold-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-lg">Contact</h4>
+                                <p class="text-gray-600">Phone/WhatsApp: 09837433704</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex space-x-4">
+                        <a href="tel:09837433704" class="bg-gold-400 hover:bg-gold-500 text-white px-6 py-3 rounded-full font-medium transition-colors flex items-center">
+                            <i class="fas fa-phone mr-2"></i> Call Now
+                        </a>
+                        <a href="https://wa.me/919837433704" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-medium transition-colors flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="slide-in-right">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl h-[500px] relative">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3473.1234567890123!2d79.5286!3d29.2183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDEzJzA1LjkiTiA3OcKwMzEnNDIuOSJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <!-- Fallback for map -->
+                        <div class="absolute inset-0 bg-gray-100 flex items-center justify-center -z-10">
+                            <div class="text-center">
+                                <i class="fas fa-map-marked-alt text-6xl text-gray-300 mb-4"></i>
+                                <p class="text-gray-500">Google Maps Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16 fade-in">
+                <div class="inline-block px-3 py-1 bg-gold-400/10 text-gold-600 rounded-full text-sm font-medium mb-4">
+                    Get In Touch
+                </div>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
+                    Contact Us
+                </h2>
+                <p class="text-gray-600">
+                    Have a question or need a custom quote? Fill out the form below and we'll get back to you within 24 hours.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="slide-in-left bg-white p-8 rounded-2xl shadow-lg">
+                    <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" required 
+                                   class="input-focus w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none transition-all"
+                                   placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" required 
+                                   class="input-focus w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none transition-all"
+                                   placeholder="Enter your phone number">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" 
+                                   class="input-focus w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none transition-all"
+                                   placeholder="Enter your email (optional)">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message / Requirements</label>
+                            <textarea rows="4" required 
+                                      class="input-focus w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none transition-all resize-none"
+                                      placeholder="Tell us what you're looking for..."></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-gold-400 hover:bg-gold-500 text-white font-semibold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center">
+                            <span id="submitText">Send Message</span>
+                            <div id="submitLoader" class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-6 w-6 hidden"></div>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="slide-in-right flex flex-col justify-center space-y-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-4 border-gold-400">
+                        <h3 class="font-serif font-bold text-xl text-gray-900 mb-3">Quick Response Guarantee</h3>
+                        <p class="text-gray-600">We respond to all inquiries within 2 hours during business hours. For urgent requests, please call us directly.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-4 border-green-500">
+                        <h3 class="font-serif font-bold text-xl text-gray-900 mb-3">Free Home Visit</h3>
+                        <p class="text-gray-600">We offer free home visits for modular kitchen and wardrobe measurements within Haldwani city limits.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-4 border-blue-500">
+                        <h3 class="font-serif font-bold text-xl text-gray-900 mb-3">Custom Orders Welcome</h3>
+                        <p class="text-gray-600">Can't find what you're looking for? We specialize in custom furniture built to your exact specifications.</p>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-gold-400 to-gold-500 p-8 rounded-2xl shadow-lg text-white">
+                        <h3 class="font-serif font-bold text-xl mb-2">Special Offer!</h3>
+                        <p class="mb-4">Get 10% off on your first purchase when you mention this website.</p>
+                        <a href="tel:09837433704" class="inline-flex items-center bg-white text-gold-500 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-phone mr-2"></i> Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-couch text-gold-400 text-2xl"></i>
+                        <span class="text-2xl font-serif font-bold tracking-wide">GoldStar</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Your trusted partner for premium modular kitchens and furniture in Haldwani, Uttarakhand. Quality that lasts generations.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400 flex items-center justify-center transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400 flex items-center justify-center transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400 flex items-center justify-center transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6 text-gold-400">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#categories" class="text-gray-400 hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition-colors">Products</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6 text-gold-400">Categories</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Modular Kitchens</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Sofas & Lounges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Bedroom Furniture</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Dining Sets</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Office Furniture</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6 text-gold-400">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-gold-400 mt-1"></i>
+                            <span class="text-gray-400">Azad Nagar, Amrawati Colony<br>Haldwani, Uttarakhand 263139</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone-alt text-gold-400"></i>
+                            <a href="tel:09837433704" class="text-gray-400 hover:text-white transition-colors">09837433704</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fab fa-whatsapp text-gold-400"></i>
+                            <a href="https://wa.me/919837433704" target="_blank" class="text-gray-400 hover:text-white transition-colors">WhatsApp Us</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                     GoldStar Modular Kitchen. All rights reserved.
+                </p>
+                <div class="flex items-center space-x-2">
+                    <span class="text-gray-500 text-sm">Rated</span>
+                    <div class="flex text-gold-400 text-sm">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="text-gray-500 text-sm">(122 Reviews)</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919837433704" target="_blank" 
+       class="float-btn fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-110">
+        <i class="fab fa-whatsapp text-3xl"></i>
+        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">1</span>
+    </a>
+
+    <!-- Floating Call Button (Mobile) -->
+    <a href="tel:09837433704" 
+       class="fixed bottom-6 left-6 z-40 bg-gold-400 hover:bg-gold-500 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-110 md:hidden">
+        <i class="fas fa-phone-alt text-xl"></i>
+    </a>
+
+    <!-- Product Inquiry Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-gold-400/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shopping-bag text-gold-400 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-serif font-bold text-gray-900 mb-2">Interested in this product?</h3>
+                <p class="text-gray-600 mb-6">Contact us now for pricing, availability, and custom options.</p>
+                <div id="modalProductName" class="font-semibold text-gold-400 mb-6 text-lg"></div>
+                <div class="flex flex-col space-y-3">
+                    <a href="https://wa.me/919837433704" target="_blank" class="bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-semibold flex items-center justify-center transition-colors">
+                        <i class="fab fa-whatsapp mr-2"></i> Ask on WhatsApp
+                    </a>
+                    <a href="tel:09837433704" class="bg-gold-400 hover:bg-gold-500 text-white py-3 rounded-xl font-semibold flex items-center justify-center transition-colors">
+                        <i class="fas fa-phone mr-2"></i> Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-scrolled', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in, .stagger-children').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Product Modal
+        function contactForProduct(productName) {
+            document.getElementById('modalProductName').textContent = productName;
+            document.getElementById('productModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Form Handling
+        function handleSubmit(e) {
+            e.preventDefault();
+            const submitText = document.getElementById('submitText');
+            const submitLoader = document.getElementById('submitLoader');
+            
+            submitText.classList.add('hidden');
+            submitLoader.classList.remove('hidden');
+            
+            // Simulate form submission
+            setTimeout(() => {
+                submitText.textContent = 'Message Sent Successfully!';
+                submitText.classList.remove('hidden');
+                submitLoader.classList.add('hidden');
+                
+                // Reset form
+                document.getElementById('contactForm').reset();
+                
+                setTimeout(() => {
+                    submitText.textContent = 'Send Message';
+                }, 3000);
+            }, 1500);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-bg');
+            if (hero) {
+                hero.style.backgroundPositionY = `${scrolled * 0.5}px`;
+            }
+        });
+    </script>
+</body>
+</html>
